@@ -9,6 +9,7 @@ export default {
   unavailable: "Terminals aren't available on this server",
   "title.numbered": "Terminal {{number}}",
   close: "Close terminal",
+  paste: "Paste into terminal",
   "close.failed": "Couldn't close the terminal",
   "request.timedOut": "The server took too long to answer",
   "create.failed": "Couldn't create a terminal",

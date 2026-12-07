@@ -152,6 +152,25 @@ const setup: Plugin.Setup<typeof Terminal> = (ctx) => {
     }),
   )
 
+  // Listed in Settings > Shortcuts so the terminal paste shortcut is rebindable there. The browser's own paste
+  // chords keep working alongside it, and the command only fires inside a terminal, so shortcuts elsewhere are untouched.
+  ctx.add(
+    BuiltinCommand,
+    (): BuiltinCommand => ({
+      id: "paste",
+      title: ctx.t("paste"),
+      group: ctx.t("command.category"),
+      section: "terminal",
+      bind: "mod+shift+v",
+      scope: '[data-component="terminal"]',
+      editable: true,
+      enabled: enabled(),
+      run() {
+        void document.execCommand("paste")
+      },
+    }),
+  )
+
   ctx.add(MenuItem, (): MenuItem | undefined => {
     if (!enabled()) return
 

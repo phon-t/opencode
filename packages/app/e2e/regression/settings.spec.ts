@@ -1082,6 +1082,23 @@ for (const own of [false, true]) {
   })
 }
 
+for (const custom of [false, true]) {
+  test(`shortcuts list terminal paste with its default shortcut${custom ? " replaced by a custom one" : ""}`, async ({
+    page,
+  }) => {
+    const { settings } = await open(page, {
+      seed: { settings: { keybinds: custom ? { "terminal.paste": "ctrl+v" } : {} } },
+    })
+
+    await settings.getByRole("tab", { name: "Shortcuts", exact: true }).click()
+    await expect(settings.locator('[data-keybind-id="terminal.paste"]')).toBeVisible()
+    await expect(settings.locator('[data-keybind-id="terminal.paste"]')).toHaveText(
+      custom ? "Ctrl+V" : "Ctrl+Shift+V",
+    )
+    await expect(settings.getByText("Paste into terminal", { exact: true })).toHaveCount(1)
+  })
+}
+
 test("typing in the shortcut search while recording filters instead of binding the key", async ({ page }) => {
   const { settings } = await open(page)
   await settings.getByRole("tab", { name: "Shortcuts", exact: true }).click()
